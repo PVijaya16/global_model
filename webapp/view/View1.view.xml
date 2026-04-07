@@ -1,0 +1,48 @@
+<mvc:View
+    controllerName="globalmodel.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <App>
+        <pages>
+            <Page id="page1" class="pageBackground">
+                <customHeader>
+                    <Bar>
+                        <contentMiddle>
+                            <Title text="Employee List" class="titleText" textAlign="Center" width="100%"/>
+                        </contentMiddle>
+                    </Bar>
+                </customHeader>
+
+                <content>
+
+                    <!-- 🔍 SEARCH FIELD -->
+                    <SearchField
+                        width="100%"
+                        liveChange="onSearch"
+                        search="onSearch"
+                        placeholder="Search by name..."
+                        class="searchBar" />
+
+                    <!-- ✅ ADD ID HERE -->
+                    <List
+                        width="100%"
+                        id="empList"
+                        items="{empModel>/employees}"
+                        class="customList">
+
+                        <StandardListItem
+                            title="{empModel>name}"
+                            type="Active"
+                            press="onSelect"
+                            class="employeeCard" />
+
+                    </List>
+
+                </content>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

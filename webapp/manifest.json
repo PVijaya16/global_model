@@ -1,0 +1,100 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "globalmodel",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{Global Model Project}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json"
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+      
+    },
+    "fullWidth": true
+  },
+
+  "sap.ui5": {
+    "flexEnabled": true,
+
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "globalmodel.i18n.i18n"
+        }
+      }
+    },
+
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "globalmodel.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "async": true
+      },
+
+      "routes": [
+        {
+          "name": "view1",
+          "pattern": "",
+          "target": "view1"
+        },
+        {
+          "name": "view2",
+          "pattern": "view2/{empPath}",
+          "target": "view2"
+        }
+      ],
+
+      "targets": {
+        "view1": {
+          "viewName": "View1"
+        },
+        "view2": {
+          "viewName": "View2"
+        }
+      }
+    },
+
+    "rootView": {
+      "viewName": "globalmodel.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  }
+}

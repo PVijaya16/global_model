@@ -1,0 +1,27 @@
+<mvc:View
+    controllerName="globalmodel.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Employee Details">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin containerBox" width="400px">
+
+                <Title text="Information" level="H2"/>
+
+                <Text text="ID: {empModel>id}" class="remText"/>
+                <Text text="Name: {empModel>name}" class="remText"/>
+                <Text text="Role: {empModel>role}" class="remText"/>
+                <Text text="Salary: {empModel>salary}" class="remText"/>
+
+                <!--<Button text="Back" press="onBack" /> -->
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
